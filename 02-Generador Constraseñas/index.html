@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador Seguro | Crea contraseñas imbatibles</title>
+    <meta name="description" content="Generador de contraseñas aleatorias, seguras y personalizables. Protege tus cuentas con facilidad.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <div class="lang-selector">
+            <button id="langEs" class="lang-btn active">ES</button>
+            <button id="langEn" class="lang-btn">EN</button>
+        </div>
+        <header>
+            <h1 data-i18n="app-title">Generador de Contraseñas</h1>
+            <p data-i18n="app-subtitle">Seguridad de nivel experto a un clic.</p>
+        </header>
+
+        <main>
+            <section class="display-section">
+                <div class="password-box">
+                    <input type="text" id="passwordDisplay" readonly data-i18n-placeholder="password-placeholder" placeholder="Haga clic en Generar">
+                    <div class="actions">
+                        <button id="toggleVisibility" title="Mostrar/Ocultar">
+                            <svg class="icon eye-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                        <button id="copyBtn" title="Copiar al portapapeles">
+                            <svg class="icon copy-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="strength-container">
+                    <div class="strength-bar-wrapper">
+                        <div class="strength-bar" id="strengthBar"></div>
+                    </div>
+                    <div class="security-info">
+                        <span id="strengthText" data-i18n="strength-label">Fortaleza: -</span>
+                        <span id="entropyText" class="badge">0 bits</span>
+                    </div>
+                    <div id="crackTime" class="crack-time" data-i18n="crack-time-label">Tiempo estimado para crackear: -</div>
+                </div>
+            </section>
+
+            <section class="controls-section">
+                <div class="setting">
+                    <label for="lengthRange"><span data-i18n="length-label">Longitud</span>: <span id="lengthValue">16</span></label>
+                    <input type="range" id="lengthRange" min="4" max="50" value="16">
+                </div>
+
+                <div class="setting">
+                    <label for="passwordCount"><span data-i18n="count-label">Cantidad a generar</span>: <span id="countValue">1</span></label>
+                    <input type="range" id="passwordCount" min="1" max="10" value="1">
+                </div>
+
+                <div class="options-grid">
+                    <div class="option">
+                        <input type="checkbox" id="uppercase" checked>
+                        <label for="uppercase" data-i18n="opt-uppercase">Mayúsculas (A-Z)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="lowercase" checked>
+                        <label for="lowercase" data-i18n="opt-lowercase">Minúsculas (a-z)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="numbers" checked>
+                        <label for="numbers" data-i18n="opt-numbers">Números (0-9)</label>
+                    </div>
+                    <div class="option">
+                        <input type="checkbox" id="symbols">
+                        <label for="symbols" data-i18n="opt-symbols">Símbolos</label>
+                    </div>
+                    <div class="option full-width">
+                        <input type="checkbox" id="excludeAmbiguous">
+                        <label for="excludeAmbiguous" data-i18n="opt-ambiguous">Evitar caracteres ambiguos ({ } [ ] ( ) / \ ' " ` ~ , ; : . < >)</label>
+                    </div>
+                </div>
+
+                <div id="customSymbolsContainer" class="setting hidden">
+                    <label for="customSymbols" data-i18n="custom-symbols-label">Símbolos personalizados:</label>
+                    <input type="text" id="customSymbols" value="!@#$%^&*()_+~`|}{[]:;?><,./-=" data-i18n-placeholder="custom-symbols-placeholder" placeholder="Ej: !@#$...">
+                </div>
+
+                <button id="generateBtn" class="primary-btn" data-i18n="btn-generate">Generar Contraseña</button>
+                <button id="installBtn" class="secondary-btn hidden" data-i18n="btn-install">Instalar Aplicación</button>
+            </section>
+
+            <section id="multiResults" class="multi-results hidden">
+                <h3 data-i18n="multi-results-title">Otras contraseñas generadas</h3>
+                <ul id="resultsList"></ul>
+            </section>
+        </main>
+
+        <div id="toast" class="toast hidden" data-i18n="toast-copied">¡Copiado al portapapeles!</div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

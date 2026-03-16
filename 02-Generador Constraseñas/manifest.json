@@ -1,0 +1,17 @@
+{
+    "name": "Generador de Contraseñas Pro",
+    "short_name": "GenPassPro",
+    "description": "Generador de contraseñas seguro, rápido y profesional.",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#0d1117",
+    "theme_color": "#38bdf8",
+    "icons": [
+        {
+            "src": "https://cdn-icons-png.flaticon.com/512/1000/1000953.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ]
+}

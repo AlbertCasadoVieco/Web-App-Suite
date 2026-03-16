@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Configuración de Perfil - Task Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        html { font-size: 10px; }
+        body { font-family: 'Public Sans', sans-serif; font-size: 1.6rem; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Main Layout Container -->
+<div class="layout-container flex h-full grow flex-col items-center">
+<!-- Navigation Bar -->
+<header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md sticky top-0 z-10">
+<div class="max-w-[96rem] mx-auto flex items-center justify-between px-6 py-4">
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined text-[2.8rem]">task_alt</span>
+<h2 class="text-slate-900 dark:text-slate-100 text-[2rem] font-bold leading-tight tracking-tight">Configuración de Perfil</h2>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center justify-center rounded-xl h-12 w-12 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-12 w-12 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex w-full max-w-[96rem] flex-1 flex-col md:flex-row gap-8 p-6 md:p-10">
+<!-- Sidebar Navigation -->
+<aside class="w-full md:w-1/4 flex flex-col gap-2">
+<div class="flex items-center gap-4 px-4 py-6 mb-4 border-b border-slate-200 dark:border-slate-800">
+<div class="size-12 rounded-full bg-primary/20 flex items-center justify-center text-primary overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="User profile avatar smiling portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGnV1fvO9Q_gMNz7XI7s02EiPqlVnAeXEy59mJE11eIiU_qLs6ovsJgarF6nJfsH539ac9BT7AnRvum0N_smIzKyNIRisRO0E0Z2gBvJ0GKlUJTO7MEfj5n9To1H5DE_LSGiqMd4qSTZBCp1ln6-y6TYGJVu8v4IiLagrasDsqQpFqdtX6iFNelLCcOiH8vHO0n9XbTLfQLMGG0qZs7-T7lHv_vEL1mWZXJ4YuAteWvcwYjx6T4Few3bqM0_7CB3tBADMroFYEiHk"/>
+</div>
+<div>
+<h3 class="font-bold text-[1.6rem]">Juan Pérez</h3>
+<p class="text-slate-500 text-[1.2rem]">Plan Premium</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl bg-primary text-white font-medium" href="#">
+<span class="material-symbols-outlined">person</span>
+<span>Perfil</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+<span>Tareas</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span>Calendario</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 font-medium transition-colors" href="#">
+<span class="material-symbols-outlined">security</span>
+<span>Seguridad</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Form -->
+<section class="flex-1 bg-white dark:bg-slate-900/50 rounded-2xl p-8 shadow-sm border border-slate-100 dark:border-slate-800">
+<div class="mb-10 text-center md:text-left">
+<h1 class="text-[2.4rem] font-bold mb-2">Información Personal</h1>
+<p class="text-slate-500 text-[1.4rem]">Actualiza tus datos de contacto y foto de perfil para que tu equipo te reconozca.</p>
+</div>
+<form class="flex flex-col gap-10">
+<!-- Avatar Upload Section -->
+<div class="flex flex-col items-center md:flex-row gap-8 bg-slate-50 dark:bg-slate-800/50 p-6 rounded-2xl border border-dashed border-slate-200 dark:border-slate-700">
+<div class="relative group">
+<div class="size-32 rounded-full overflow-hidden border-4 border-white dark:border-slate-800 shadow-lg ring-2 ring-primary">
+<img class="w-full h-full object-cover" data-alt="Modern profile picture preview" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfaNjMitQ-p8EydbmGemPu9wuAz6T1CqQMcO4En7KUPbDnpIKidE51bCCZEkv9JlHaToB_4Ks54-kPUGYXuaXEYIfY-76tvIprbiUa3ucIluiqFSamZPlARjRVmtqzwPjcOoKk4simFYb0HEF6fvKWarkLGwpzYxfjCWbX0pVRPSSNQO8c-Je451bw60x_63zoDopX-JbBayUeK1R3WVdoxg6oPcTl_qWzVHKnFxKmx2-VTE_r1am-_2ffhZScDXfZqR84iTxs_Ao"/>
+</div>
+<button class="absolute bottom-1 right-1 bg-primary text-white p-2 rounded-full shadow-lg hover:scale-110 transition-transform" type="button">
+<span class="material-symbols-outlined text-[2rem]">photo_camera</span>
+</button>
+</div>
+<div class="flex flex-col gap-2 flex-1">
+<h4 class="font-bold text-[1.6rem]">Tu Avatar</h4>
+<p class="text-slate-500 text-[1.3rem]">Recomendado: JPG o PNG de al menos 400x400px.</p>
+<div class="flex gap-3 mt-2">
+<button class="px-4 py-2 bg-primary/10 text-primary font-bold rounded-lg text-[1.3rem] hover:bg-primary/20 transition-colors" type="button">
+                                    Subir nueva imagen
+                                </button>
+<button class="px-4 py-2 text-slate-500 font-medium rounded-lg text-[1.3rem] hover:text-red-500 transition-colors" type="button">
+                                    Eliminar
+                                </button>
+</div>
+</div>
+</div>
+<!-- Input Fields Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-3">
+<label class="text-[1.4rem] font-semibold text-slate-700 dark:text-slate-300">Nombre</label>
+<input class="w-full px-5 py-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-[1.5rem]" placeholder="Ej: Juan" type="text" value="Juan"/>
+</div>
+<div class="flex flex-col gap-3">
+<label class="text-[1.4rem] font-semibold text-slate-700 dark:text-slate-300">Apellido</label>
+<input class="w-full px-5 py-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-[1.5rem]" placeholder="Ej: Pérez" type="text" value="Pérez"/>
+</div>
+<div class="flex flex-col gap-3 md:col-span-2">
+<label class="text-[1.4rem] font-semibold text-slate-700 dark:text-slate-300">URL de Imagen de Perfil</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">link</span>
+<input class="w-full pl-12 pr-5 py-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all text-[1.5rem]" placeholder="https://ejemplo.com/mi-foto.jpg" type="url"/>
+</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex items-center justify-end gap-4 pt-6 border-t border-slate-100 dark:border-slate-800">
+<button class="px-8 py-4 text-slate-500 font-bold text-[1.5rem] hover:text-slate-700 dark:hover:text-slate-300 transition-colors" type="button">
+                            Cancelar
+                        </button>
+<button class="px-10 py-4 bg-primary text-white font-bold text-[1.5rem] rounded-xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all" type="submit">
+                            Guardar Cambios
+                        </button>
+</div>
+</form>
+</section>
+</main>
+<!-- Footer Info -->
+<footer class="w-full py-8 text-center text-slate-400 text-[1.2rem]">
+<p>© 2024 Task Manager Pro. Todos los derechos reservados.</p>
+</footer>
+</div>
+</div>
+</body></html>

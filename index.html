@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web App Suite | Portfolio</title>
+    <meta name="description" content="A series of modern web applications and tools.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0a0a0a;
+            --accent: #ffffff;
+            --card-bg: #141414;
+            --border: #262626;
+            --text-main: #f5f5f5;
+            --text-muted: #a3a3a3;
+            --radius: 0;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            width: 100%;
+            flex-grow: 1;
+        }
+
+        header {
+            margin-bottom: 6rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 3rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .app-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+        }
+
+        .app-card:hover {
+            border-color: var(--accent);
+            background: #1a1a1a;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .app-desc {
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 2.5rem;
+            font-size: 0.9375rem;
+            flex-grow: 1;
+        }
+
+        .view-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .card-footer {
+            margin-top: auto;
+        }
+
+        .placeholder-card {
+            border: 1px dashed var(--border);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 250px;
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        footer {
+            padding: 4rem 2rem;
+            border-top: 1px solid var(--border);
+            text-align: left;
+            max-width: 1100px;
+            margin: 0 auto;
+            width: 100%;
+            color: var(--text-muted);
+            font-size: 0.8125rem;
+            letter-spacing: 0.05em;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 4rem 1.5rem; }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Application Repository</h1>
+            <p class="subtitle">A collection of web-based tools and experimental projects built during development training. New entries are added periodically.</p>
+        </header>
+
+        <main class="app-grid">
+            <!-- App: Currency Converter -->
+            <a href="03- Monedas/index.html" class="app-card">
+                <h3>Currency Exchange</h3>
+                <p class="app-desc">Real-time currency conversion interface with live API data and local fallback capabilities.</p>
+                <div class="card-footer">
+                    <div class="view-link">Launch Project</div>
+                </div>
+            </a>
+
+            <!-- App: Password Generator -->
+            <a href="02-Generador Constraseñas/index.html" class="app-card">
+                <h3>Security Tools</h3>
+                <p class="app-desc">Cryptographically secure password generation with entropy analysis and strength quantification.</p>
+                <div class="card-footer">
+                    <div class="view-link">Launch Project</div>
+                </div>
+            </a>
+
+            <!-- App: To-Do -->
+            <a href="01-Tareas pendientes/index.html" class="app-card">
+                <h3>Task Management</h3>
+                <p class="app-desc">Productivity tool for workflow organization with a focus on semantic structure and clean UI.</p>
+                <div class="card-footer">
+                    <div class="view-link">Launch Project</div>
+                </div>
+            </a>
+
+            <!-- Future Project Placeholder -->
+            <div class="placeholder-card">
+                Developing New Modules
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        Development Suite &copy; 2026
+    </footer>
+</body>
+</html>
