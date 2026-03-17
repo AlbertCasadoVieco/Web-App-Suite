@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Weather App - Current Forecast</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        html { font-size: 10px; }
+        body { font-family: 'Inter', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+        body {
+            min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="relative flex min-h-screen w-full flex-col max-w-7xl mx-auto overflow-x-hidden border-x border-slate-200 dark:border-slate-800 shadow-2xl bg-background-light dark:bg-background-dark">
+<!-- Header -->
+<header class="flex items-center p-6 lg:px-12 justify-between w-full">
+<div class="flex size-12 items-center justify-start">
+<span class="material-symbols-outlined text-slate-900 dark:text-slate-100 text-[2.4rem] cursor-pointer">menu</span>
+</div>
+<h2 class="text-slate-900 dark:text-slate-100 text-[1.8rem] lg:text-[2.2rem] font-bold leading-tight tracking-tight flex-1 text-center">Weather</h2>
+<div class="flex size-12 items-center justify-end">
+<button class="flex items-center justify-center rounded-lg h-12 w-12 bg-transparent text-slate-900 dark:text-slate-100">
+<span class="material-symbols-outlined text-[2.4rem]">search</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col lg:flex-row lg:items-start lg:gap-8 px-6 lg:px-12 py-4 lg:py-12">
+<!-- Left Column: Current Weather (Main Focus) -->
+<main class="flex-1 flex flex-col items-center lg:items-start lg:justify-center lg:sticky lg:top-12">
+<div class="text-center lg:text-left mb-8">
+<h1 class="text-slate-900 dark:text-slate-100 text-[3.2rem] lg:text-[4.8rem] font-bold leading-tight mb-2">San Francisco</h1>
+<p class="text-slate-500 dark:text-slate-400 text-[1.6rem] lg:text-[2rem] font-medium uppercase tracking-widest">Sunny</p>
+</div>
+<!-- Main Temp Display -->
+<div class="relative flex flex-col items-center lg:flex-row lg:gap-8 mb-10">
+<span class="material-symbols-outlined text-primary text-[12rem] lg:text-[18rem] leading-none mb-4 lg:mb-0" style="font-variation-settings: 'FILL' 1">wb_sunny</span>
+<div class="text-slate-900 dark:text-slate-100 text-[8.4rem] lg:text-[12rem] font-bold leading-none tracking-tighter">
+                        72<span class="text-primary">°</span>
+</div>
+</div>
+<!-- Save City Button (Mobile/Tablet visible, will reposition or keep consistent) -->
+<button class="w-full lg:max-w-xs bg-primary hover:bg-primary/90 text-white font-bold py-5 rounded-xl text-[1.6rem] transition-colors flex items-center justify-center gap-2 mb-8 lg:mb-0">
+<span class="material-symbols-outlined text-[2rem]">bookmark</span>
+                    Save City
+                </button>
+</main>
+<!-- Right Column: Details & Forecast -->
+<div class="flex-1 w-full max-w-2xl mx-auto lg:mx-0">
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-4 w-full mb-12">
+<div class="bg-slate-200/50 dark:bg-slate-800/50 p-6 lg:p-8 rounded-xl flex flex-col items-center justify-center border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+<span class="material-symbols-outlined text-primary mb-2 text-[2.4rem]">thermostat</span>
+<span class="text-slate-500 dark:text-slate-400 text-[1.2rem] uppercase font-bold tracking-wider">Feels Like</span>
+<span class="text-slate-900 dark:text-slate-100 text-[2rem] font-bold">74°F</span>
+</div>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 p-6 lg:p-8 rounded-xl flex flex-col items-center justify-center border border-transparent hover:border-slate-300 dark:hover:border-slate-700 transition-colors">
+<span class="material-symbols-outlined text-primary mb-2 text-[2.4rem]">humidity_percentage</span>
+<span class="text-slate-500 dark:text-slate-400 text-[1.2rem] uppercase font-bold tracking-wider">Humidity</span>
+<span class="text-slate-900 dark:text-slate-100 text-[2rem] font-bold">42%</span>
+</div>
+</div>
+<!-- 24h Forecast Section -->
+<section class="mb-12">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">24-Hour Forecast</h3>
+<span class="text-primary text-[1.4rem] font-semibold">Today</span>
+</div>
+<div class="flex overflow-x-auto gap-4 pb-4 no-scrollbar">
+<!-- Forecast Item 1 -->
+<div class="flex flex-col items-center min-w-[8rem] bg-slate-200/30 dark:bg-slate-800/30 py-6 px-4 rounded-xl border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<span class="text-slate-500 dark:text-slate-400 text-[1.3rem] mb-4 font-medium">Now</span>
+<span class="material-symbols-outlined text-primary text-[2.8rem] mb-4" style="font-variation-settings: 'FILL' 1">wb_sunny</span>
+<span class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">72°</span>
+</div>
+<!-- Forecast Item 2 -->
+<div class="flex flex-col items-center min-w-[8rem] bg-slate-200/30 dark:bg-slate-800/30 py-6 px-4 rounded-xl border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<span class="text-slate-500 dark:text-slate-400 text-[1.3rem] mb-4 font-medium">2 PM</span>
+<span class="material-symbols-outlined text-primary text-[2.8rem] mb-4" style="font-variation-settings: 'FILL' 1">wb_sunny</span>
+<span class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">75°</span>
+</div>
+<!-- Forecast Item 3 -->
+<div class="flex flex-col items-center min-w-[8rem] bg-slate-200/30 dark:bg-slate-800/30 py-6 px-4 rounded-xl border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<span class="text-slate-500 dark:text-slate-400 text-[1.3rem] mb-4 font-medium">4 PM</span>
+<span class="material-symbols-outlined text-slate-400 text-[2.8rem] mb-4">partly_cloudy_day</span>
+<span class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">73°</span>
+</div>
+<!-- Forecast Item 4 -->
+<div class="flex flex-col items-center min-w-[8rem] bg-slate-200/30 dark:bg-slate-800/30 py-6 px-4 rounded-xl border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<span class="text-slate-500 dark:text-slate-400 text-[1.3rem] mb-4 font-medium">6 PM</span>
+<span class="material-symbols-outlined text-slate-400 text-[2.8rem] mb-4">cloud</span>
+<span class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">69°</span>
+</div>
+<!-- Forecast Item 5 -->
+<div class="flex flex-col items-center min-w-[8rem] bg-slate-200/30 dark:bg-slate-800/30 py-6 px-4 rounded-xl border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<span class="text-slate-500 dark:text-slate-400 text-[1.3rem] mb-4 font-medium">8 PM</span>
+<span class="material-symbols-outlined text-primary text-[2.8rem] mb-4">clear_night</span>
+<span class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">65°</span>
+</div>
+<!-- Forecast Item 6 -->
+<div class="flex flex-col items-center min-w-[8rem] bg-slate-200/30 dark:bg-slate-800/30 py-6 px-4 rounded-xl border border-transparent hover:border-primary/30 transition-all cursor-pointer">
+<span class="text-slate-500 dark:text-slate-400 text-[1.3rem] mb-4 font-medium">10 PM</span>
+<span class="material-symbols-outlined text-primary text-[2.8rem] mb-4">clear_night</span>
+<span class="text-slate-900 dark:text-slate-100 text-[1.8rem] font-bold">62°</span>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Navigation Bar -->
+<nav class="fixed lg:sticky bottom-0 w-full max-w-7xl mx-auto bg-background-light dark:bg-background-dark border-t border-slate-200 dark:border-slate-800 px-6 lg:px-12 py-4 flex justify-between lg:justify-center lg:gap-24 items-center z-50">
+<a class="flex flex-col items-center gap-1 text-primary group" href="#">
+<span class="material-symbols-outlined text-[2.8rem] group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1">cloud</span>
+<p class="text-[1.2rem] font-bold">Forecast</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[2.8rem] group-hover:scale-110 transition-transform">map</span>
+<p class="text-[1.2rem] font-medium">Radar</p>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-primary transition-colors group" href="#">
+<span class="material-symbols-outlined text-[2.8rem] group-hover:scale-110 transition-transform">settings</span>
+<p class="text-[1.2rem] font-medium">Settings</p>
+</a>
+</nav>
+</div>
+</body></html>
