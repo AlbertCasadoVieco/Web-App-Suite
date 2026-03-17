@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter | Real-time Exchange Rates</title>
+    <meta name="description" content="Convert your currency instantly with real-time exchange rates. Simple, fast, and reliable.">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="app-container">
+        <section class="converter-card">
+            <header class="app-header">
+                <div class="logo-container">
+                    <div class="logo">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 1L21 5M21 5L17 9M21 5H7C5.93913 5 4.92172 5.42143 4.17157 6.17157C3.42143 6.92172 3 7.93913 3 9V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7 23L3 19M3 19L7 15M3 19H17C18.0609 19 19.0783 18.5786 19.8284 17.8284C20.5786 17.0783 21 16.0609 21 15V13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="header-text">
+                    <h1>Currency Converter</h1>
+                    <p>Live exchange rates instantly</p>
+                </div>
+            </header>
+
+            <form id="converter-form" class="converter-form">
+                <div class="form-group amount-group">
+                    <label for="amount">Amount</label>
+                    <div class="input-wrapper">
+                        <span class="currency-symbol" id="base-symbol">$</span>
+                        <input type="number" id="amount" value="1000" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="conversion-selectors">
+                    <div class="form-group">
+                        <label for="from-currency">From</label>
+                        <select id="from-currency">
+                            <!-- Currencies will be populated here -->
+                        </select>
+                    </div>
+
+                    <button type="button" id="swap-btn" class="swap-btn" aria-label="Swap Currencies">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 16V4M7 4L3 8M7 4L11 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M17 8V20M17 20L21 16M17 20L13 16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+
+                    <div class="form-group">
+                        <label for="to-currency">To</label>
+                        <select id="to-currency">
+                            <!-- Currencies will be populated here -->
+                        </select>
+                    </div>
+                </div>
+
+                <div class="result-display" id="result-container">
+                    <p class="secondary-result" id="secondary-result">1,000.00 US Dollar =</p>
+                    <div class="main-result">
+                        <span class="result-value" id="result-value">924</span><span class="result-decimal" id="result-decimal">.50</span> <span class="result-currency" id="target-currency-label">EUR</span>
+                    </div>
+                    <p class="exchange-rate" id="exchange-rate-text">1 USD = 0.9245 EUR</p>
+                </div>
+
+                <div class="status-badge" id="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="status-text">LIVE RATE • UPDATED JUST NOW</span>
+                </div>
+            </form>
+        </section>
+
+        <section class="history-section" id="history-section">
+            <button class="history-toggle" id="history-toggle">
+                <span>Conversion History</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 15L12 9L6 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+            <div class="history-content" id="history-content">
+                <ul class="history-list" id="history-list">
+                    <!-- History items will be populated here -->
+                </ul>
+                <button type="button" class="clear-history-btn" id="clear-history">CLEAR HISTORY</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
